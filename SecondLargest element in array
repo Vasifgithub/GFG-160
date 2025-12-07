@@ -1,0 +1,24 @@
+import java.util.*;
+class Solution {
+    public int getSecondLargest(int[] arr) {
+        int n = arr.length;
+
+        if (n < 2) {
+            return -1;
+        }
+
+        int largest = Integer.MIN_VALUE;
+        int secondl = Integer.MIN_VALUE;
+
+        for (int num : arr) {
+            if (num > largest) {
+                secondl = largest;
+                largest = num;
+            } else if (num > secondl && num < largest) {
+                secondl = num;
+            }
+        }
+
+        return (secondl == Integer.MIN_VALUE) ? -1 : secondl;
+    }
+}
